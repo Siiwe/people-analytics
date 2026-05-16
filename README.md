@@ -1,26 +1,45 @@
-# Automated MIS Reporting Pipeline
+# 📊 People Analytics Dashboard
 
-🗄️ **Domain:** Business Intelligence & Banking Operations  
-🛠️ **Tech Stack:** T-SQL (MS SQL Server), Python (SQLAlchemy, pyodbc), Tableau / Power BI
-
-## 📋 Project Overview
-Manual reporting strains analytics teams and delays critical decision-making. This project demonstrates a production-grade, automated Management Information Systems (MIS) reporting pipeline designed to extract, transform, and load (ETL) daily retail banking transaction logs into optimized reporting tables.
-
-The pipeline automates the generation of key performance indicators (KPIs) like activation rates, transactional volumes, and SLA tracking metrics, feeding directly into executive BI dashboards.
-
-## ⚙️ Architecture & Pipeline Design
-1. **Extraction:** Python extraction scripts connect to operational databases via optimized queries.
-2. **Transformation (T-SQL):** Utilizes Common Table Expressions (CTEs), robust window functions, and indexing strategies to handle millions of rows efficiently. Implements business rule checks for FICA/regulatory validation flags.
-3. **Loading:** Processes data into clean staging tables before merging into the reporting schema to ensure zero downstream downtime.
-
-## 🛠️ Key SQL Features Demonstrated
-- **Window Functions:** Calculating rolling 30-day transactional aggregates.
-- **Conditional Aggregations:** Dynamic calculation of product activation tiers based on funding timeframes.
-- **Database Optimization:** Implementation of clustered/non-clustered columnstore indexes to accelerate query read times for BI layers.
-
-## 📊 Business Impact
-- **Efficiency:** Eliminated manual daily data manipulation, saving an estimated 5+ hours of analytical labor per week.
-- **Data Latency:** Reduced reporting latency from a 24-hour lag to near-real-time operational updates.
+*Analysing workforce data to uncover attrition trends, diversity insights, performance patterns, and salary equity empowering HR and business leaders to make evidence-based people decisions.*
 
 ---
-*Status: Repository setup complete. Script deployment in progress.*
+
+## 🎯 Project Overview
+This project simulates a real-world People Analytics use case within a South African financial services context. It covers a complete, end-to-end analytical data lifecycle: pipeline generation $\rightarrow$ data normalization $\rightarrow$ exploratory analysis $\rightarrow$ statistical visualization.
+
+### Key Business Questions Answered:
+* Which business units carry the highest operational attrition risks?
+* How transformation-compliant is the workforce relative to national Employment Equity goals?
+* Is there a clear statistical relationship between performance ratings and salary scaling?
+* Which job levels and demographic groups experience the highest turnover patterns?
+
+---
+
+## 🛠️ Tech Stack & Architecture
+* **Language:** Python 3.x
+* **Data Manipulation:** Pandas, NumPy
+* **Visualisation Layer:** Matplotlib, Seaborn
+* **Database Emulation:** Normalized CSV dataset structure
+
+### 📁 Project Structure Tree
+```text
+people-analytics/
+│
+├── data/
+│   └── hr_data.csv             
+│
+├── scripts/
+│   ├── generate_data.py         
+│   └── people_analytics.py     
+│
+├── visuals/                    
+│   ├── attrition_by_department.png
+│   ├── attrition_by_level.png
+│   ├── attrition_by_race.png
+│   ├── attrition_by_gender.png
+│   ├── diversity_overview.png
+│   ├── performance_distribution.png
+│   ├── salary_by_department.png
+│   └── salary_vs_performance.png
+│
+└── README.md                   
